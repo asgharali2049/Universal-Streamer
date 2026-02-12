@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Streamer - Smart Video Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Player Section -->
+        <main class="player-section">
+            <div class="player-wrapper">
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="loading-overlay hidden">
+                    <div class="spinner-container">
+                        <div class="spinner"></div>
+                        <p>Loading stream...</p>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-overlay hidden">
+                    <div class="error-content">
+                        <div class="error-icon">⚠️</div>
+                        <h3>Format Not Supported or Link Broken</h3>
+                        <p id="errorText"></p>
+                    </div>
+                </div>
+
+                <!-- YouTube Iframe (Mode A) -->
+                <iframe 
+                    id="youtubePlayer" 
+                    class="youtube-player hidden"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+
+                <!-- Video Player (Mode B) -->
+                <video 
+                    id="videoPlayer" 
+                    class="video-player hidden"
+                    controls
+                    controlsList="nodownload"
+                ></video>
+
+                <!-- Picture-in-Picture Button -->
+                <button id="pipBtn" class="pip-btn hidden" title="Picture-in-Picture">
+                    <span class="pip-icon">⬜</span>
+                </button>
+
+                <!-- Placeholder -->
+                <div id="placeholder" class="placeholder-overlay">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">🎬</div>
+                        <h2>Universal Streamer</h2>
+                        <p>Supports YouTube, IPTV (M3U8), MP4, and WebM</p>
+                        <p style="font-size: 12px; opacity: 0.6; margin-top: 8px;">Paste a URL in the search bar to begin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-bar">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="urlInput" 
+                        class="url-input" 
+                        placeholder="Paste YouTube, M3U8, MP4, or WebM URL..."
+                        autocomplete="off"
+                    >
+                    <button id="playBtn" class="play-btn" title="Play stream">
+                        <span class="play-icon">▶</span> Play
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Stream Info -->
+            <div class="stream-info-bar">
+                <span id="streamInfo" class="stream-info">Ready to stream</span>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>📚 History</h2>
+                <button id="clearHistoryBtn" class="clear-btn" title="Clear all history">🗑️</button>
+            </div>
+
+            <div id="historyContainer" class="history-container">
+                <!-- History items will be rendered here -->
+            </div>
+
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">📭</div>
+                <p>No streams yet</p>
+                <small>Your watched streams will appear here</small>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Stream Details</h3>
+                <button class="modal-close" id="closeModalBtn">✕</button>
+            </div>
+            
+            <div class="modal-field">
+                <label>Name</label>
+                <input 
+                    type="text" 
+                    id="editInput" 
+                    class="edit-input" 
+                    placeholder="Enter stream name..."
+                    maxlength="50"
+                >
+            </div>
+
+            <div class="modal-field">
+                <label>Category</label>
+                <div class="category-buttons">
+                    <button class="category-btn" data-category="movie">🎬 Movie</button>
+                    <button class="category-btn" data-category="live">🔴 Live</button>
+                    <button class="category-btn" data-category="sport">⚽ Sport</button>
+                </div>
+            </div>
+
+            <div class="modal-field">
+                <label>Thumbnail</label>
+                <button id="captureThumbBtn" class="capture-thumb-btn">📸 Capture from Video</button>
+                <div id="thumbPreview" class="thumb-preview"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancelEditBtn" class="btn-secondary">Cancel</button>
+                <button id="confirmEditBtn" class="btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay hidden"></div>
+
+    <!-- HLS.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>
